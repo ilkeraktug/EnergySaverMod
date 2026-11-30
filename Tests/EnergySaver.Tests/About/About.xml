@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+	<name>Energy Saver - Test Runner (DEV ONLY)</name>
+	<author>ilkeraktug</author>
+	<packageId>ilkeraktug.EnergySaver.Tests</packageId>
+	<supportedVersions>
+		<li>1.5</li>
+		<li>1.6</li>
+		<li>1.7</li>
+	</supportedVersions>
+	<modDependencies>
+		<li>
+			<packageId>brrainz.harmony</packageId>
+			<displayName>Harmony</displayName>
+			<steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+		</li>
+	</modDependencies>
+	<loadAfter>
+		<li>ilkeraktug.EnergySaver</li>
+	</loadAfter>
+	<description>Automated in-game tests for Energy Saver. Does nothing unless the game is started with -estest. Never publish this.</description>
+</ModMetaData>

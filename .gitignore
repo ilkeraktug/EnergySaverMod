@@ -70,3 +70,13 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+.idea/
+bin/
+obj/
+# In-game test runner: isolated game profile (saves, logs, caches) + built test mod
+Tests/Profile/
+Tests/Profile-*/
+Tests/EnergySaver.Tests/1.5/
+Tests/EnergySaver.Tests/1.6/
+Tests/EnergySaver.Tests/1.7/
