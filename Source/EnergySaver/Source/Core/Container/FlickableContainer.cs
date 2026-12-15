@@ -16,6 +16,8 @@ public class BuildingState
 	public OverlayHandle? ForbidOverlay;
 	/// <summary>An autonomous work table had a bill at the last check.</summary>
 	public bool HadBill;
+	/// <summary>On standby (switched off by the mod): whether the "needs power" mark is drawn. Null = not on standby.</summary>
+	public bool? ShowsNeedsPower;
 }
 
 public static class FlickableContainer

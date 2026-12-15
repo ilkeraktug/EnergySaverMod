@@ -62,6 +62,9 @@ public static class Arena
 		Workers.Clear();
 	}
 
+	static readonly System.Reflection.MethodInfo foundationAt = HarmonyLib.AccessTools.Method(typeof(TerrainGrid), "FoundationAt", new[] { typeof(IntVec3) });
+	static readonly System.Reflection.MethodInfo removeFoundation = HarmonyLib.AccessTools.Method(typeof(TerrainGrid), "RemoveFoundation");
+
 	public static void Reset()
 	{
 		if (CurMap != Find.CurrentMap) Bind();
@@ -97,6 +100,8 @@ public static class Arena
 				if (t is Pawn p && p.Faction == Faction.OfPlayer) continue;
 				if (!t.Destroyed && t.def.destroyable) t.Destroy(DestroyMode.Vanish);
 			}
+			// gravship substructure (Odyssey) is a foundation layer under the terrain
+			if (foundationAt?.Invoke(CurMap.terrainGrid, new object[] { c }) != null) removeFoundation.Invoke(CurMap.terrainGrid, new object[] { c, false });
 			CurMap.terrainGrid.SetTerrain(c, TerrainDefOf.Concrete);
 			CurMap.roofGrid.SetRoof(c, null);
 			CurMap.fogGrid.Unfog(c);

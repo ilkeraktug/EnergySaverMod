@@ -22,12 +22,12 @@ public static class PatchesHelper
 	/// <summary>Work tables, research benches and research facilities that have a power switch.</summary>
 	public static bool IsManageable(Thing thing)
 	{
-		if (thing is not Building || thing.TryGetComp<CompFlickable>() == null)
+		if (thing is not (Building_WorkTable or Building_ResearchBench) && (thing is not Building || !ResearchFacilityDefs.Contains(thing.def)))
 		{
 			return false;
 		}
 
-		return thing is Building_WorkTable || thing is Building_ResearchBench || ResearchFacilityDefs.Contains(thing.def);
+		return thing.TryGetComp<CompFlickable>() != null;
 	}
 
 	public static bool CanWorkWithoutPower(Thing thing) =>
@@ -61,6 +61,25 @@ public static class PatchesHelper
 		float need = trader.Props.PowerConsumption * CompPower.WattsToWattDaysPerTick;
 		return trader.PowerNet.CurrentStoredEnergy() > need || trader.PowerNet.CurrentEnergyGainRate() > need;
 	}
+
+	private static readonly System.Action<CompPowerTrader> updateOverlays =
+		AccessTools.MethodDelegate<System.Action<CompPowerTrader>>(AccessTools.Method(typeof(CompPowerTrader), "UpdateOverlays"));
+
+	/// <summary>Redraws the power marks (switched off, needs power, forbidden) of a building.</summary>
+	public static void UpdateOverlays(CompPowerTrader trader)
+	{
+		if (trader?.parent.Spawned == true)
+		{
+			updateOverlays(trader);
+		}
+	}
+
+	/// <summary>
+	/// Switched off by the mod because nobody needs it. Such a building is ready, not off: it gets no "switched off"
+	/// mark, only "needs power" when it could not get power once someone wants it.
+	/// </summary>
+	public static bool OnStandby(Thing thing, CompFlickable flickable) =>
+		!flickable.SwitchIsOn && thing is Building && Controls(thing) && FlickableContainer.GetIsAllowed(flickable);
 
 	private static readonly AccessTools.FieldRef<CompFlickable, bool> wantSwitchOn =
 		AccessTools.FieldRefAccess<CompFlickable, bool>("wantSwitchOn");

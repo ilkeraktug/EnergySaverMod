@@ -26,9 +26,11 @@ public static class WorkTests
 		{
 			t.Expect(IsOn(table), $"{table.def.defName} switched on while a colonist works at it");
 			t.Expect(Powered(table), $"{table.def.defName} powered while a colonist works at it");
+			ExpectNoPowerIcon(t, table, "while a colonist works at it");
 		}
 		yield return Wait.Until(() => bill.repeatCount == 0 && !WorkingAt(worker, table), "the bill to be finished", 30000);
 		yield return Wait.Ticks(30);
+		ExpectNoPowerIcon(t, table, "idle after the bill");
 		if (offAfter) t.Expect(!IsOn(table), $"{table.def.defName} switched off after the bill is done");
 		else t.Expect(IsOn(table), $"{table.def.defName} still on after the bill is done (not managed)");
 	}

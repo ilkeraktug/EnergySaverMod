@@ -15,8 +15,6 @@ namespace EnergySaverMod.Source.Core.Patches;
 [HarmonyPatch(typeof(CompFlickable), nameof(CompFlickable.CompGetGizmosExtra))]
 public static class CompFlickable_CompGetGizmosExtra_Patches
 {
-	private static readonly MethodInfo updateOverlays = AccessTools.Method(typeof(CompPowerTrader), "UpdateOverlays");
-
 	public static void Postfix(ref IEnumerable<Gizmo> __result, CompFlickable __instance)
 	{
 		if (PatchesHelper.IsManageable(__instance.parent) && __instance.parent.Faction == Faction.OfPlayer)
@@ -102,11 +100,7 @@ public static class CompFlickable_CompGetGizmosExtra_Patches
 			PatchesHelper.SetSwitch(flickable, true);
 		}
 
-		CompPowerTrader trader = building.GetComp<CompPowerTrader>();
-		if (trader != null)
-		{
-			updateOverlays.Invoke(trader, null);
-		}
+		PatchesHelper.UpdateOverlays(building.GetComp<CompPowerTrader>());
 	}
 
 	private static void StopUsers(Building building)

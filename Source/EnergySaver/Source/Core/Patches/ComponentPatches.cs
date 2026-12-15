@@ -1,11 +1,15 @@
 using EnergySaverMod.Source.Core.Container;
+using EnergySaverMod.Source.Core.Helper;
 using HarmonyLib;
 using RimWorld;
 using Verse;
 
 namespace EnergySaverMod.Source.Core.Patches;
 
-/// <summary>The big "forbidden" mark on a building with "Allow Use Building" off.</summary>
+/// <summary>
+/// The marks on a building the mod handles: the big "forbidden" mark with "Allow Use Building" off; on standby no
+/// "switched off" mark, but "needs power" when it could not get power. Everything else is the game's own.
+/// </summary>
 [HarmonyPatch(typeof(CompPowerTrader), "UpdateOverlays")]
 public static class CompPowerTrader_UpdateOverlays_Patches
 {
@@ -24,7 +28,25 @@ public static class CompPowerTrader_UpdateOverlays_Patches
 
 		if (FlickableContainer.GetIsAllowed(flickable))
 		{
-			return true;
+			if (!PatchesHelper.OnStandby(parent, flickable))
+			{
+				state.ShowsNeedsPower = null;
+				return true;
+			}
+
+			drawer.Disable(parent, ref ___overlayPowerOff);
+			bool needsPower = !PatchesHelper.CanPowerOnDemand((Building)parent);
+			state.ShowsNeedsPower = needsPower;
+			if (!needsPower)
+			{
+				drawer.Disable(parent, ref ___overlayNeedsPower);
+			}
+			else if (___overlayNeedsPower == null)
+			{
+				___overlayNeedsPower = drawer.Enable(parent, OverlayTypes.NeedsPower);
+			}
+
+			return false;
 		}
 
 		drawer.Disable(parent, ref ___overlayPowerOff);

@@ -280,6 +280,7 @@ public static class AllBuildingsTests
 			t.Expect(IsOn(table), "switched on while used");
 			yield return Wait.Until(() => Powered(table) || !WorkingAt(worker, table), "power while used", 600);
 			if (WorkingAt(worker, table)) t.Expect(Powered(table), "powered while used");
+			if (WorkingAt(worker, table)) ExpectNoPowerIcon(t, table, "while used");
 		}
 
 		if (gestator)
@@ -343,6 +344,7 @@ public static class AllBuildingsTests
 		yield return Wait.Ticks(30);
 		t.Require(WorkingAt(worker, bench), "colonist does not research here");
 		if (Flick(bench) != null) t.Expect(IsOn(bench) && Powered(bench), "powered while used");
+		ExpectNoPowerIcon(t, bench, "while used");
 		Draft(worker);
 		yield return Wait.Ticks(30);
 		if (Flick(bench) != null) t.Expect(!IsOn(bench), "switched off after use");

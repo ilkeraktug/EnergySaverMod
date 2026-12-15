@@ -26,3 +26,7 @@
   "Allow Switch Power" on for them.
 - Among facility buildings only the multi-analyzer is managed. Vitals monitor, gene bank, gene processor,
   sleep accelerator, gravship shield generator etc. stay vanilla.
+- Power marks (decided 2026-12-01, Steam report "always the energy missing logo"): the mark answers "can my
+  colonists use this right now?". A bench the mod switched off because nobody needs it is on standby and has no
+  mark; it gets "needs power" only when the grid could not power it (empty, not connected, broken down, solar
+  flare). Forbidden keeps the forbidden mark; switched off by the player (not managed) keeps the game's mark.

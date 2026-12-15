@@ -103,6 +103,24 @@ public static class Scenario
 		       $"flare={b.Map.gameConditionManager.ElectricityDisabled(b.Map)} allowed={EnergySaverMod.Source.Core.Container.FlickableContainer.GetIsAllowed(b)} managed={Managed(b)} broken={b.GetComp<CompBreakdownable>()?.BrokenDown}";
 	}
 
+	static readonly System.Reflection.FieldInfo overlayPowerOff = HarmonyLib.AccessTools.Field(typeof(CompPowerTrader), "overlayPowerOff");
+	static readonly System.Reflection.FieldInfo overlayNeedsPower = HarmonyLib.AccessTools.Field(typeof(CompPowerTrader), "overlayNeedsPower");
+
+	/// <summary>The power marks the game draws on the building: "switched off" (PowerOff) and "needs power" (NeedsPower). Empty = none.</summary>
+	public static string PowerIcons(Thing thing)
+	{
+		CompPowerTrader trader = thing.TryGetComp<CompPowerTrader>();
+		if (trader == null) return "";
+		var icons = new List<string>();
+		if (overlayPowerOff.GetValue(trader) != null) icons.Add("switched-off");
+		if (overlayNeedsPower.GetValue(trader) != null) icons.Add("needs-power");
+		return string.Join("+", icons);
+	}
+
+	/// <summary>Steam report: "always the energy missing logo, even when in use". In use = no power mark at all.</summary>
+	public static void ExpectNoPowerIcon(TestContext t, Thing thing, string when) =>
+		t.Expect(PowerIcons(thing) == "", $"{thing.def.defName} shows the {PowerIcons(thing)} icon {when}");
+
 	public static bool Usable(Building table) => ((Building_WorkTable)table).CurrentlyUsableForBills();
 
 	/// <summary>A research project with no facility requirement that this bench can work on.</summary>

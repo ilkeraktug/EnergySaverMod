@@ -170,6 +170,7 @@ public static class PersistenceTests
 		yield return Wait.Until(() => Powered(again) || !WorkingAt(worker, again), "power while used", 600);
 		t.Info(PowerState(again));
 		t.Expect(IsOn(again) && Powered(again), "loaded smelter not powered while used");
+		ExpectNoPowerIcon(t, again, "while used after loading");
 		Draft(worker);
 		yield return Wait.Ticks(30);
 		t.Expect(!IsOn(again), "loaded smelter not switched off after the job stops");

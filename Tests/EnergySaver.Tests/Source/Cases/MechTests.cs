@@ -33,8 +33,6 @@ public static class MechTests
 		t.Expect(Powered(gestator), "gestator unpowered while it is gestating");
 	}
 
-	static readonly System.Reflection.FieldInfo overlayPowerOff = AccessTools.Field(typeof(CompPowerTrader), "overlayPowerOff");
-
 	/// <summary>A player fabricor whose only work is <paramref name="work"/>, overseen by a drafted mechanitor.</summary>
 	static Pawn MechWorker(TestContext t, WorkTypeDef work)
 	{
@@ -71,7 +69,7 @@ public static class MechTests
 		t.Require(WorkingAt(mech, table), "test setup: the job ended before it could be checked");
 		t.Expect(IsOn(table), "smithy switched on while a mech works at it");
 		t.Expect(Powered(table), "smithy powered while a mech works at it");
-		t.Expect(overlayPowerOff.GetValue(table.GetComp<CompPowerTrader>()) == null, "power-off icon shown while a mech works at the smithy");
+		ExpectNoPowerIcon(t, table, "while a mech works at it");
 		yield return Wait.Until(() => bill.repeatCount == 0 && !WorkingAt(mech, table), "the bill to be finished", 30000);
 		yield return Wait.Ticks(30);
 		t.Expect(!IsOn(table), "smithy switched off after the mech finished the bill");
